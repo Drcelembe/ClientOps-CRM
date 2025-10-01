@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ClientOps — Frontend-Only CRM</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+  <div class="shell">
+    <header>
+      <div class="brand">
+        <div class="logo" aria-hidden="true"><i class="fas fa-rocket"></i></div>
+        <div>
+          <h1>ClientOps <span class="muted">• One Page CRM</span></h1>
+          <div class="muted"><i class="fas fa-database"></i> ClientOps One page CRM</div>
+        </div>
+      </div>
+      <div class="cta-row">
+        <button id="seedBtn"><i class="fas fa-seedling"></i> Seed Data</button>
+        <button class="ghost" id="exportBtn"><i class="fas fa-file-export"></i> Export</button>
+        <label class="btn ghost" for="importFile" style="cursor:pointer"><i class="fas fa-file-import"></i> Import</label>
+        <input id="importFile" type="file" accept="application/json" style="display:none">
+        <button class="danger" id="clearBtn"><i class="fas fa-trash"></i> Wipe</button>
+      </div>
+    </header>
+
+    <section class="dashboard">
+      <div class="card">
+        <div class="kpi">
+          <div class="label"><i class="fas fa-money-bill-wave"></i> Paid Revenue</div>
+          <div class="val" id="kpiRevenue">R0</div>
+          <div class="chart-container" id="revenueChart"></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="kpi">
+          <div class="label"><i class="fas fa-clock"></i> Outstanding</div>
+          <div class="val" id="kpiOutstanding">R0</div>
+          <div class="chart-container" id="outstandingChart"></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="kpi">
+          <div class="label"><i class="fas fa-tasks"></i> Active Projects</div>
+          <div class="val" id="kpiActive">0</div>
+          <div class="chart-container" id="projectsChart"></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="kpi">
+          <div class="label"><i class="fas fa-check-circle"></i> Completion Rate</div>
+          <div class="val" id="kpiCompletion">0%</div>
+          <div class="chart-container" id="completionChart"></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="tabs">
+      <div class="tab active" data-tab="clients">
+        <i class="fas fa-users"></i> Clients <span class="count" id="clientsCount">0</span>
+      </div>
+      <div class="tab" data-tab="projects">
+        <i class="fas fa-briefcase"></i> Projects <span class="count" id="projectsCount">0</span>
+      </div>
+      <div class="tab" data-tab="invoices">
+        <i class="fas fa-file-invoice-dollar"></i> Invoices <span class="count" id="invoicesCount">0</span>
+      </div>
+      <div class="tab" data-tab="tasks">
+        <i class="fas fa-clipboard-list"></i> Tasks <span class="count" id="tasksCount">0</span>
+      </div>
+    </div>
+
+    <div class="toolbar">
+      <div class="filters">
+        <input id="searchBox" class="input" placeholder="Search..." />
+        <select id="statusFilter" class="input">
+          <option value="">All Statuses</option>
+          <option value="active">Active</option>
+          <option value="pending">Pending</option>
+          <option value="completed">Completed</option>
+          <option value="paid">Paid</option>
+          <option value="unpaid">Unpaid</option>
+        </select>
+        <select id="clientFilter" class="input">
+          <option value="">All Clients</option>
+        </select>
+      </div>
+      <button id="addBtn"><i class="fas fa-plus"></i> Add New</button>
+    </div>
+
+    <div id="content"></div>
+  </div>
+
+  <!-- Modal -->
+  <div class="modal" id="modal">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="modalTitle">Add New Item</h3>
+        <button class="icon-btn" onclick="closeModal()"><i class="fas fa-times"></i></button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+      <div class="modal-foot">
+        <button class="ghost" onclick="closeModal()">Cancel</button>
+        <button id="saveBtn">Save</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Confirmation Modal -->
+  <div class="modal" id="confirmModal">
+    <div class="modal-card" style="max-width: 400px;">
+      <div class="modal-body">
+        <div class="confirmation">
+          <i class="fas fa-exclamation-circle"></i>
+          <h3 id="confirmTitle">Are you sure?</h3>
+          <p id="confirmMessage">This action cannot be undone.</p>
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button class="ghost" onclick="closeConfirmModal()">Cancel</button>
+        <button class="danger" id="confirmActionBtn">Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
